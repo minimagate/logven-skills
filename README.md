@@ -10,12 +10,12 @@ It is the agent guidance behind [Logven](https://github.com/logvenhq/logven), wh
 |---|---|---|
 | Orient | Inspect the workspace, preserve existing work and load relevant guidance | Shared context and scope |
 | Plan | Define behavior, owners, work slices and checks | A small implementation contract |
-| Build | Delegate bounded technical work; keep design and synthesis in the main agent | A coherent change |
+| Build | The main agent orchestrates; delegates build bounded slices on the cheapest model that can do them. Design goes to a Sonnet-level subagent; synthesis stays in the main agent | A coherent change |
 | Verify | Inspect the full diff and check observable behavior | Evidence and explicit limits |
 | Review | One flagship reviewer challenges the complete change and its integration | Substantiated findings |
 | Ship | Deliver only within existing authorization | Checked commits and publication |
 
-This cycle adapts to the task. Design stays with the main agent; routine choices and plans do not create approval gates. Independent technical work uses fresh-context delegates with explicit ownership. Concrete model mappings and capability requirements live in [how-we-work](skills/how-we-work/SKILL.md#model-choice).
+This cycle adapts to the task. Design is always delegated to a Sonnet-level subagent; routine choices and plans do not create approval gates. Independent technical work uses fresh-context delegates with explicit ownership. Concrete model mappings and capability requirements live in [how-we-work](skills/how-we-work/SKILL.md#model-choice).
 
 ## Skills
 
@@ -24,7 +24,7 @@ This cycle adapts to the task. Design stays with the main agent; routine choices
 | Entry point | [how-we-work](skills/how-we-work/SKILL.md) | Collaboration contract, discovery, work modes and shared principles |
 | Workflow | [plan](skills/plan/SKILL.md) | Outcome, ownership, sequencing and acceptance criteria |
 | Workflow | [tsk](skills/tsk/SKILL.md) | Project board, progress, deferred findings and delegated handoffs; board state excluded from Git |
-| Workflow | [linear](skills/linear/SKILL.md) | Start from a Linear issue, keep its status and PR link current, file findings in the backlog |
+| Workflow | [linear](skills/linear/SKILL.md) | Open sessions with the Todo list, start from an issue, keep its status, progress comments, screenshots and PR link current, file findings in the backlog |
 | Workflow | [review](skills/review/SKILL.md) | One flagship adversarial pass beyond guideline compliance |
 | Workflow | [ship](skills/ship/SKILL.md) | Authorized commits, checks, pushes and PRs |
 | Structure | [rails-structure](skills/rails-structure/SKILL.md) | Placement, names and responsibility boundaries |

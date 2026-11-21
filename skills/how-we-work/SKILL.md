@@ -27,7 +27,7 @@ User instructions govern. Verified project facts override general defaults, not 
 | Work or affected responsibility | Add these skills |
 |---|---|
 | Repository work, progress, findings and handoffs | [tsk](../tsk/SKILL.md) |
-| Work that starts from a Linear issue key, a PR for one, or findings on a project tracked in Linear | [linear](../linear/SKILL.md) |
+| A session opener ("morning", "how's the situation here?") in a Linear-tracked project, work that starts from or belongs to a Linear issue (progress, screenshots, PR), or findings on a project tracked in Linear | [linear](../linear/SKILL.md) |
 | Technical implementation, debugging, refactor | [plan](../plan/SKILL.md) |
 | Visual design, layout, interaction, accessibility | [rails-design](../rails-design/SKILL.md); Rails markup/interaction also [rails-frontend](../rails-frontend/SKILL.md) |
 | Placement, namespaces, extraction, responsibility boundaries | [rails-structure](../rails-structure/SKILL.md) |
@@ -47,26 +47,28 @@ Read linked references only when their condition applies. For non-Rails projects
 
 | Mode | Main agent's responsibility | Delegation |
 |---|---|---|
-| Technical | Investigate, state a short plan, read the entire diff and verify | Bounded implementation with explicit ownership |
-| Design | Make visual decisions and edit the interface directly | Bounded technical pieces after specifying their interface |
-| Judgment | Own architecture, product semantics, tradeoffs and synthesis | Analysis or critique only to capable models |
+| Technical | Orchestrate: investigate, state a short plan, brief delegates, read the entire diff and verify. Do not write the implementation yourself | All implementation, in bounded slices with explicit ownership |
+| Design | Brief the design goal, screens and constraints, then review the result in the browser and verify. Do not design or edit the interface yourself | All design work, including visual decisions and interface edits, to mid-tier models; bounded technical pieces after specifying their interface |
+| Judgment | Own architecture, product semantics, tradeoffs and synthesis | Analysis or critique only, to mid-tier models |
 
 When delegation is unavailable or prohibited, state the limitation briefly and work in the main thread. Do not stall or claim nonexistent delegates.
 
 ## Model choice
 
-Choose from models the environment actually exposes before dispatch. Concrete mappings live here; other skills use capability tiers.
+The main agent is the orchestrator: it investigates, decides, briefs, integrates and verifies, and delegates the building. Each delegate gets the cheapest model that can do its slice. Choose from models the environment actually exposes before dispatch. Concrete mappings live here; other skills use capability tiers.
 
-| Work | Required capability |
+| Work | Model |
 |---|---|
-| Fully scoped implementation with no judgment calls, or bounded factual lookup | Haiku or an available lightweight model |
-| Work that may be very sensitive: permissions, security, data integrity, schema, concurrency; also uncertain debugging or planning critique | Sonnet or an available mid-tier reasoning model, or stronger |
-| UI implementation, or a really quick change where a subagent would only waste time | The main agent builds it itself |
+| Implementation, tests, refactors and lookups whose brief can fix the change in advance: files, behavior, interfaces and checks | Haiku or an available lightweight model. This is the default |
+| A slice that needs judgment the brief cannot settle in advance: a defect whose cause is unknown, a change whose shape depends on what the code turns out to be, planning critique | Sonnet or an available mid-tier reasoning model |
 | Adversarial review | Sonnet or an available mid-tier reasoning model, as one subagent with fresh context; one whole-change pass |
+| Design work: visual decisions, layout, interaction and hand-crafted interface polish (visual detail, animation, icons) | Sonnet or an available mid-tier model, always; never lightweight, never the main agent |
 
-Keep design decisions in the main agent. Never assign judgment to a lightweight model to save cost. Keep work yourself if no suitable delegate exists. Adversarial review always runs through exactly one fresh-context reviewer subagent, never in the main thread that built the change; no angle-based swarm or lightweight substitute. State a capability limit honestly.
+Start from the lightweight tier and move up only for a reason you can name in the brief. Before choosing mid-tier, try to remove the judgment by investigating further and writing a sharper brief; if that makes the slice fully specifiable, it goes lightweight. Design work is the exception: it always goes mid-tier. Sensitivity alone (permissions, security, data integrity, schema, concurrency) is not that reason: a fully specified change there goes lightweight and gets a closer diff review from the main agent; one that cannot be specified goes mid-tier. Never delegate to the main agent's own flagship tier.
 
-After failure, sharpen the brief and raise capability where needed. Repeated failure calls for revisiting the approach rather than blind retries.
+The main agent edits code itself only for a single mechanical edit smaller than its brief, such as a typo or a one-line fix found during verification. Keep work yourself if no suitable delegate exists, and say so. Adversarial review always runs through exactly one fresh-context reviewer subagent, never in the main thread that built the change; no angle-based swarm or lightweight substitute. State a capability limit honestly.
+
+After failure, sharpen the brief first, then raise the tier one step where the failure shows missing judgment. Repeated failure calls for revisiting the approach rather than blind retries.
 
 ## Delegate and verify
 

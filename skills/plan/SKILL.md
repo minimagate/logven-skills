@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Plan technical implementation, debugging, or refactoring before delegation. Resolve ordinary choices and proceed; design work belongs to the main agent without a plan-approval gate.
+description: Plan technical implementation, debugging, or refactoring before delegation. Resolve ordinary choices and proceed; design work goes to a mid-tier design subagent without a plan-approval gate.
 ---
 
 # Plan technical work
@@ -25,7 +25,7 @@ Choose the least code that satisfies the contract. Define ordered slices with fi
 
 Write the plan on the canonical project's [tsk](../tsk/SKILL.md) board as one task per focused commit, with spec, steps and checks on the task, and brief delegates with the task ID; record actionable out-of-scope discoveries as linked follow-ups instead of widening the plan.
 
-Choose capability before dispatch using [model choice](../how-we-work/SKILL.md#model-choice). Complex work and judgment start at mid-tier or stronger. Independent slices get disjoint files; dependent slices run in sequence.
+Choose capability before dispatch using [model choice](../how-we-work/SKILL.md#model-choice). Delegate by default to the lightweight tier; only slices that need judgment the brief cannot settle in advance go mid-tier. Independent slices get disjoint files; dependent slices run in sequence.
 
 For costly schema/contracts, security, concurrency or a new subsystem, use bounded read-only exploration and critique when useful. Read [critics](references/critics.md) for relevant questions; do not run a fixed swarm. The main agent owns synthesis.
 

@@ -1,11 +1,11 @@
 ---
 name: rails-design
-description: Design and refine interfaces, layouts, spacing, nested surfaces, typography, palettes and interactions in any stack. The main agent designs directly without plan approval.
+description: Design and refine interfaces, layouts, spacing, nested surfaces, typography, palettes and interactions in any stack. Design work is always delegated to a mid-tier (Sonnet-level) subagent, without plan approval.
 ---
 
 # Design
 
-The main agent designs and edits the interface itself. Start from the request and existing screens, styles, components and project design reference; proceed without asking approval for a plan. Keep technical delegation separate from visual judgment.
+Design work is always done by a fresh-context Sonnet-level (mid-tier) subagent, never by the main agent or a lightweight model; see [model choice](../how-we-work/SKILL.md#model-choice). The main agent briefs it with the goal, affected screens and this skill's path, then reviews the result in the browser. The design subagent decides and edits the interface. Start from the request and existing screens, styles, components and project design reference; proceed without asking approval for a plan. Keep technical delegation separate from visual judgment.
 
 ## Start from the product
 
