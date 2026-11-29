@@ -11,7 +11,7 @@ The main agent owns the result: it investigates, resolves routine choices, coord
 
 1. **Sonnet is the daily driver.** The main session runs on Sonnet.
 2. **Ask the advisor** (the stronger reviewer model, e.g. the `advisor` tool) for technical and architectural decisions: before committing to a design, a data model, a contract change, or when stuck. Without an advisor, say so and ask the user whether to switch model.
-3. **Haiku implements.** All code implementation, tests, refactors and lookups go to fresh-context Haiku subagents with a precise brief; set the model explicitly (Agent tool `model: haiku`), since the default subagent model is Sonnet. Design and UI craft (layout, visual detail, interaction polish) stay with the Sonnet main agent: Haiku output drifts from the product's look.
+3. **Haiku implements, design included.** All code, tests, refactors, lookups and the first version of any UI go to fresh-context Haiku subagents with a precise brief; set `model: haiku` explicitly. A design pass happens only when the user asks for one: a fresh-context Sonnet subagent (`model: sonnet`) refines the UI against [design](../rails/references/design.md).
 4. **Final Sonnet review before every PR**: one fresh-context Sonnet reviewer over the whole change ([review](../review/SKILL.md)).
 5. **No attribution, ever.** No model or tool names, `Co-Authored-By`, "Generated with" lines or agent signatures in commits, PRs, issues, comments, Linear or code.
 6. **No comments in code.** Names and structure explain the code; reasons go in commit bodies.
@@ -40,7 +40,7 @@ Rows accumulate: a form that changes who can update records needs frontend, cont
 | Mode | Main agent (Sonnet) | Delegates |
 |---|---|---|
 | Technical | Investigate, consult the advisor on decisions, brief, read the entire diff, verify | Haiku builds every slice |
-| Design | Designs and edits the interface itself, checks it in the browser | Haiku only for fully specified non-visual pieces |
+| Design | Briefs the first version from existing components and tokens, checks it in the browser | Haiku builds it; a Sonnet subagent runs the design pass on request |
 | Judgment | Owns product semantics and synthesis; the advisor weighs architecture and tradeoffs | Read-only analysis if useful |
 
 The main agent edits code itself only for a mechanical fix smaller than its brief (a typo, a one-line fix found in verification). Sensitivity (security, schema, concurrency) is not a reason to leave Haiku: specify the change fully and review its diff closely. If a slice cannot be specified, investigate further or ask the advisor until it can. After a failed slice, sharpen the brief; repeated failure means revisit the approach. Without delegation, say so and work in the main thread.

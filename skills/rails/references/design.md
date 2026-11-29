@@ -1,6 +1,6 @@
 # Design
 
-Applies in any stack. The Sonnet main agent designs and edits the interface itself, never a Haiku builder; no plan-approval pause. Start from the request, the existing screens, styles, components and any project design reference; for Rails implementation, follow [frontend](frontend.md).
+Applies in any stack. A Haiku builder ships the first version; a Sonnet subagent runs a design pass only when the user asks. Both follow this file; no plan-approval pause. Start from the request, the existing screens, styles, components and any project design reference; for Rails implementation, follow [frontend](frontend.md).
 
 ## Start from the product
 

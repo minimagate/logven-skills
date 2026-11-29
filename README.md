@@ -17,7 +17,7 @@ Sonnet is the daily driver; the advisor takes technical and architectural decisi
 | [rails](skills/rails/SKILL.md) | Placement, REST controllers and routes, components, tokens and themes | [models](skills/rails/references/models.md), [controllers](skills/rails/references/controllers.md), [authorization](skills/rails/references/authorization.md), [migrations](skills/rails/references/migrations.md), [frontend](skills/rails/references/frontend.md), [design](skills/rails/references/design.md), [tests](skills/rails/references/tests.md), [foundations](skills/rails/references/foundations.md), [review patterns](skills/rails/references/review-patterns.md) |
 | [atlas](skills/atlas/SKILL.md) | Logven map and decision history | [review](skills/atlas/references/review.md), [sync](skills/atlas/references/sync.md) |
 
-The cycle: orient, plan (advisor for decisions), build (Haiku slices; design by the Sonnet main agent), verify, review (one Sonnet reviewer), deliver. Plans need no approval; commits and publication need authorization.
+The cycle: orient, plan (advisor for decisions), build (Haiku slices, UI included; Sonnet design pass on request), verify, review (one Sonnet reviewer), deliver. Plans need no approval; commits and publication need authorization.
 
 ## Installation
 
