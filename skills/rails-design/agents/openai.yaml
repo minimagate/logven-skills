@@ -1,6 +1,0 @@
-interface:
-  display_name: "Design"
-  short_description: "Compact interfaces consistent with the existing product"
-  default_prompt: "Use $rails-design to design and edit this interface yourself, following the existing design system without a plan-approval pause."
-policy:
-  allow_implicit_invocation: true

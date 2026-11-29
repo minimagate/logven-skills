@@ -1,0 +1,6 @@
+interface:
+  display_name: "Atlas"
+  short_description: "Logven map, decision history, review and sync"
+  default_prompt: "Use $atlas to find how and why this logven code works before changing it."
+policy:
+  allow_implicit_invocation: true

@@ -1,49 +1,53 @@
 ---
 name: atlas
-description: Use whenever working in the logven repo: to learn how something works or why it is built that way, before changing code, and when a change makes a new structural choice. Atlas is the local map and decision history of logven at origin/main, read through the `atlas` CLI.
+description: Atlas, the local map and decision history of logven at origin/main, read through the `atlas` CLI. Use in the logven repo to learn how or why something works, before changing code, when a change makes a structural choice, for an Atlas or Paul-style (psguazz) review, or when the user asks to sync Atlas.
 ---
 
 # Atlas
 
-Atlas maps logven at `origin/main`: subsystems, flows, types and files, each linked to the decisions, conventions and review patterns (Paul, `psguazz`) behind them, down to the commit that shaped each line. Atlas tells you where to look and why. The code tells you what is true.
+Atlas maps logven at `origin/main`: subsystems, flows, types and files, linked to the decisions, conventions and Paul's (`psguazz`) review patterns behind them, down to the commit that shaped each line. Atlas says where to look and why; the code says what is true.
+
+| Task | Resource |
+|---|---|
+| Review a branch or diff against Atlas, Paul-style | [review](references/review.md) |
+| Sync Atlas, only when the user asks | [sync](references/sync.md) |
 
 ## Navigate
 
-1. `atlas ask "<question>"` returns ranked addresses and the matching code and doc sections.
-2. `atlas show <address>` prints the page, then **Code** (`path:line · symbol`) and **Next** (linked addresses). Follow Next instead of guessing commands.
-3. Answer from both sources. Atlas gives the history and where to look; the code and the repo docs (`README.md`, `AGENTS.md`) say what holds today. Open the Code lines behind every claim, follow each step to where it is enforced, and read the doc sections `ask` returns. A why answer pairs the recorded decision with the rule that enforces it now.
+1. `atlas ask "<question>"`: ranked addresses plus matching code and doc sections.
+2. `atlas show <address>`: the page, then **Code** (`path:line · symbol`) and **Next** (linked addresses). Follow Next rather than guessing.
+3. Answer from both sources: Atlas for history and where to look; the code and repo docs (`README.md`, `AGENTS.md`) for what holds now. Open the Code lines behind every claim and follow each step to where it is enforced. A why answer pairs the recorded decision with the rule enforcing it today.
 
-Addresses: `workers` (subsystem) · `flow/worker-run` · `type/Workers::Workflow` · `D-268-3` · `app/models/workers/run.rb` · `app/models/workers/run.rb:40-60` · `#268` · `history/workers` · `playbook` · `pattern/<slug>` · `convention/<slug>` · `feature/<slug>` · `doc/<name>` · `person/<handle>` · `note/<sha>`.
+Addresses: `workers` (subsystem) · `flow/worker-run` · `type/Workers::Workflow` · `D-268-3` · `app/models/workers/run.rb[:40-60]` · `#268` · `history/workers` · `playbook` · `pattern/<slug>` · `convention/<slug>` · `feature/<slug>` · `doc/<name>` · `person/<handle>` · `note/<sha>`.
 
-| You need | Route |
+| Need | Route |
 |---|---|
-| How X works | ask → flow or subsystem → open the Code lines and follow each step to its checks |
-| Why X is built so | ask → `D-…` → quote stated reasons with their source link, then confirm what enforces them today |
-| Why these lines exist | `atlas why <path>:<from>-<to>` → the commits that last shaped them (messages verbatim), the decision each one implements (`→ D-…`), notes, their PRs |
-| How a file or subsystem got this way | `atlas history <path|subsystem>`: PRs and decisions in order |
-| To change a file | the edit hook injects its rules and the reasons behind the lines you replace; `atlas show <path>` for the rest, including the files it usually changes with |
-| What Paul would flag | `atlas show playbook` → `pattern/<slug>`; for a real diff, the `atlas-review` skill |
-| System overview | `atlas map` (full) or `atlas map --brief` |
+| How X works | ask → flow or subsystem → open the Code lines, follow each step to its checks |
+| Why X is built so | ask → `D-…` → quote stated reasons with source link, confirm what enforces them today |
+| Why these lines exist | `atlas why <path>:<from>-<to>`: commits that last shaped them (verbatim), their decisions (`→ D-…`), notes, PRs |
+| How a file or subsystem got here | `atlas history <path|subsystem>` |
+| Changing a file | the edit hook injects its rules and the reasons behind replaced lines; `atlas show <path>` for the rest, including co-changing files |
+| What Paul would flag | `atlas show playbook` → `pattern/<slug>`; for a diff, [review](references/review.md) |
+| Overview | `atlas map` or `atlas map --brief` |
 
 ## Read records correctly
 
-- **Status.** `active` binds. `possibly-stale`: the code under it changed; check before relying on it. `superseded`: follow `superseded_by`. `deprecated`: its code was deleted.
-- **Evidence.** `stated` means a PR body, review comment or commit message gave the reason; quote it with its source URL. `inferred` is Atlas's deduction (confidence ≤ 0.6): label it as inferred and never present it as the author's reason.
-- **Notes** (`note/<sha>`) are reasons stated in a commit message for a local choice that no decision covers, with the verbatim quote. They explain; they do not bind like decisions.
-- **Decision pages** list the lines on main that still come from the decision's commits. "No lines remain" means the code was rewritten: check the decision against today's code before relying on it.
-- **Line history** shows the last meaningful commit per line; dependabot, bare lint/format commits and wide renames are skipped. A commit message is its author's stated reason for those lines, and a terse subject is only a what. When the last touch is a small fix, the original intent sits further back: `git log -L <from>,<to>:<path> origin/main`.
-- **Freshness.** Every page prints `main@<sha>`. If `git rev-parse origin/main` is ahead, say Atlas may lag; syncing runs only when the user asks (`atlas-sync` skill).
-- **Hooks.** At session start you get the brief map. On the first edit of each file you get its subsystem, top rules, decisions, Paul's flags and the files it usually changes with. On every Edit you get the stated reasons behind the lines being replaced. Respect them or overturn them explicitly. All of this is a digest, not the full record.
-- **Usually changes with** lists files that changed in the same commits at least a third of the time. When you touch the file, check whether its partners (often its tests) need the same change.
+- **Status:** `active` binds; `possibly-stale` means the code under it changed, so check first; `superseded` → follow `superseded_by`; `deprecated` means its code was deleted.
+- **Evidence:** `stated` came from a PR body, review comment or commit message, so quote it with its URL. `inferred` is Atlas's deduction (confidence ≤ 0.6): label it, never present it as the author's reason.
+- **Notes** (`note/<sha>`) quote a commit's stated reason for a local choice no decision covers; they explain, they do not bind.
+- **Decision pages** list lines on main still from the decision's commits; "No lines remain" means rewritten, so recheck against today's code.
+- **Line history** shows the last meaningful commit per line, skipping dependabot, bare lint or format commits and wide renames. A terse subject is only a what; when the last touch is a small fix, go further back with `git log -L <from>,<to>:<path> origin/main`.
+- **Freshness:** pages print `main@<sha>`; if `git rev-parse origin/main` is ahead, say Atlas may lag.
+- **Hooks:** session start prints the brief map; the first edit of a file adds its subsystem, top rules, decisions, Paul's flags and co-changing files; every edit adds the reasons behind replaced lines. Respect them or overturn them explicitly. It is a digest, not the full record.
+- **Usually changes with:** files changed in the same commits at least a third of the time; when you touch a file, check its partners (often its tests).
 
 ## Rules
 
-- Cite only code you opened in this session. Atlas line numbers describe main; your branch may differ.
-- Active decisions bind. If the task conflicts with one, stop: quote it (id, source, stated/inferred) and propose a supersession.
-- `inferred` reasons are deductions: label them. Check `possibly-stale` items against the code.
+- Cite only code opened this session; Atlas line numbers describe main, not your branch.
+- Active decisions bind. If the task conflicts, stop: quote it (id, source, stated or inferred) and propose a supersession.
 - Never copy Atlas text into code or comments.
 
 ## Write back
 
-- **New structural choice** (architecture, data-model, type-system, api-contract, convention, dependency, performance, security, testing, naming, ux): `atlas pending add --title … --statement … --rationale … --kind … --subsystem … [--path …] [--symbol …] [--alternative …] [--supersedes D-…] [--by <handle>]`. It waits on the pending branch for the current code branch and becomes `D-<pr>-P<n>` when the PR merges. `atlas pending list` shows what is waiting.
-- **Commit messages feed line history.** When opening a PR, rebuild the branch into small commits whose bodies say why (`ship` skill, "Open a PR").
+- **New structural choice** (architecture, data-model, type-system, api-contract, convention, dependency, performance, security, testing, naming, ux): `atlas pending add --title … --statement … --rationale … --kind … --subsystem … [--path …] [--symbol …] [--alternative …] [--supersedes D-…] [--by <handle>]`. It waits on the pending branch for the code branch and becomes `D-<pr>-P<n>` on merge; `atlas pending list` shows what waits.
+- **Commit messages feed line history:** opening a PR rebuilds the branch into small commits whose bodies say why ([deliver](../deliver/SKILL.md#open-a-pr)).

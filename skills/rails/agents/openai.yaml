@@ -1,0 +1,6 @@
+interface:
+  display_name: "Rails"
+  short_description: "Logven Rails conventions, design and tests"
+  default_prompt: "Use $rails to place, build and verify this Rails change with plain REST controllers, ViewComponents, semantic tokens and non-visual tests."
+policy:
+  allow_implicit_invocation: true

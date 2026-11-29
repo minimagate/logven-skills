@@ -1,0 +1,6 @@
+interface:
+  display_name: "Deliver"
+  short_description: "Linear issues, commits and PRs the Logven way"
+  default_prompt: "Use $deliver to run the final review, rebuild the branch into explained commits, open the PR and keep its Linear issue in step."
+policy:
+  allow_implicit_invocation: true

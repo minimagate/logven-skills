@@ -1,6 +1,0 @@
-interface:
-  display_name: "Project Task Tracking"
-  short_description: "Project board, progress, follow-ups and handoffs"
-  default_prompt: "Use $tsk to track this project’s work, capture deferred findings, manage delegated handoffs and keep board state out of Git."
-policy:
-  allow_implicit_invocation: true

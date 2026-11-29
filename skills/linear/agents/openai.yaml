@@ -1,6 +1,0 @@
-interface:
-  display_name: "Linear Issues"
-  short_description: "Open with Todo, keep issues updated, link PRs"
-  default_prompt: "Use $linear to open the session with the team's Todo issues, start from a Linear issue, keep its status, progress comments, screenshots and PR link in step with the work, and file out-of-scope bugs in the backlog."
-policy:
-  allow_implicit_invocation: true

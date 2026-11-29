@@ -1,36 +1,37 @@
 ---
 name: plan
-description: Plan technical implementation, debugging, or refactoring before delegation. Resolve ordinary choices and proceed; design work goes to a mid-tier design subagent without a plan-approval gate.
+description: Plan technical implementation, debugging or refactoring before Haiku builders start. Resolve routine choices, take technical and architectural decisions to the advisor, and proceed without an approval gate.
 ---
 
 # Plan technical work
 
-Turn the request into a small, verifiable implementation contract. Follow [work modes and discovery](../how-we-work/SKILL.md); design requests go directly to [rails-design](../rails-design/SKILL.md).
+Turn the request into a small, verifiable contract, then build it through [how-we-work](../how-we-work/SKILL.md#delegate-and-verify). Design requests go straight to [design](../rails/references/design.md).
 
 ## Establish the outcome
 
-Read relevant owners, callers, tests and repository instructions. Establish the requested behavior and current failure. Define observable success, consequential assumptions and the decisions that affect scope. Resolve routine choices yourself; ask only for a missing material decision or requested approval.
-
-Present a brief recommendation and a few simple steps: what changes, why and how it will be checked. Keep material decisions and risks visible. Put detailed schema, routes, file ownership and check commands in the internal work plan or delegate brief; do not turn a user-facing proposal into a full implementation specification unless asked.
+Read the owners, callers, tests and instructions involved. State the requested behavior, the current failure and observable success. Resolve routine choices; ask the user only for a missing material decision. Tell the user a short recommendation and a few plain steps (what, why, how it is checked); keep schema, routes, file ownership and commands for the briefs.
 
 ## Define ownership
 
-Separate intrinsic invariants from product choices: who validates, chooses defaults, composes and starts effects? Give each responsibility one explicit owner. Before adding glue, check whether the representation, ownership or edit flow is wrong. Derive technical schemas from domain facts and prefer native framework contracts.
+Separate intrinsic invariants from product choices: who validates, chooses defaults, composes, starts effects. One owner per responsibility. Before adding glue, ask whether the representation, owner or edit flow is wrong. Derive technical schemas from domain facts; prefer native framework contracts. Distinguish a shared lifecycle from different interactions; name the entity each list represents. Include structural edits and error recovery in acceptance criteria when relevant.
 
-Distinguish a shared lifecycle from different interactions. Name the entity each list represents and its ownership context. Include structural edits and error recovery in acceptance criteria where relevant.
+## Ask the advisor
+
+Take every technical or architectural decision to the advisor before building on it: data shapes, identifiers, contracts, permissions, concurrency, a new subsystem, or a change of approach. Bring it these questions:
+
+| Lens | Question |
+|---|---|
+| Simplicity | What exceeds the requirement? Can an existing owner or a direct method replace it? |
+| Reversibility | Which data shapes, identifiers, permissions or external contracts are expensive to change? What cheap provision is justified now? |
+| Failure | Which reachable input, race, retry, partial failure or tenant boundary breaks the plan? |
+| Fit | Do placement, reuse, sequencing and verification match the repository? Do foundations own invariants while callers own policy? |
+
+Triage the answer: adopt verified defects and scope cuts; add a cheap provision only when it is cheap now and costly to reverse later; defer plausible extras with a trigger; reject speculative machinery. If advice contradicts evidence you hold, raise the conflict with the advisor again instead of switching silently.
 
 ## Sequence the work
 
-Choose the least code that satisfies the contract. Define ordered slices with file ownership, a check per slice and superseded paths to remove. Exclude speculative options and adjacent cleanup.
+Least code that satisfies the contract. Ordered slices, one focused commit each, with owned files, a check per slice and superseded paths to remove; no speculative options or adjacent cleanup. Each slice goes to a Haiku builder with a self-contained brief. Independent slices get disjoint files; dependent slices run in order. Out-of-scope discoveries become findings, not plan growth.
 
-Write the plan on the canonical project's [tsk](../tsk/SKILL.md) board as one task per focused commit, with spec, steps and checks on the task, and brief delegates with the task ID; record actionable out-of-scope discoveries as linked follow-ups instead of widening the plan.
+## Done
 
-Choose capability before dispatch using [model choice](../how-we-work/SKILL.md#model-choice). Delegate by default to the lightweight tier; only slices that need judgment the brief cannot settle in advance go mid-tier. Independent slices get disjoint files; dependent slices run in sequence.
-
-For costly schema/contracts, security, concurrency or a new subsystem, use bounded read-only exploration and critique when useful. Read [critics](references/critics.md) for relevant questions; do not run a fixed swarm. The main agent owns synthesis.
-
-## Complete the plan
-
-Proceed through the [delegation and verification loop](../how-we-work/SKILL.md#delegate-and-verify). A plan is ready when its outcome, owners, slices and checks are clear; it is complete when the full result is verified. Re-plan when evidence changes the approach or scope.
-
-Choose checks under [rails-tests](../rails-tests/SKILL.md), including for interface-only work. Dependencies require approval; [ship](../ship/SKILL.md) governs authorized commits and PRs.
+Ready when outcome, owners, slices and checks are clear; complete when the full result is verified. Re-plan when evidence changes the approach. Checks follow [tests](../rails/references/tests.md); delivery follows [deliver](../deliver/SKILL.md).

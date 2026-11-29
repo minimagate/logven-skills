@@ -1,6 +1,6 @@
 interface:
   display_name: "Plan"
-  short_description: "Plan technical work and delegate without routine approval"
-  default_prompt: "Use $plan to inspect the code, explain a short plan in plain language and delegate using suitable model capability. Design stays with the main agent."
+  short_description: "Plan technical work; advisor decides architecture"
+  default_prompt: "Use $plan to inspect the code, explain a short plan, take technical decisions to the advisor and brief Haiku builders."
 policy:
   allow_implicit_invocation: true
